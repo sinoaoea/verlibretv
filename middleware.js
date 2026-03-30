@@ -30,14 +30,12 @@ export default async function middleware(request) {
   if (password) {
     passwordHash = await sha256(password);
   }
-  
-  // 替换密码占位符
-  let modifiedHtml = originalHtml.replace(
+  const modifiedHtml = originalHtml.replace(
     'window.__ENV__.PASSWORD = "{{PASSWORD}}";',
     `window.__ENV__.PASSWORD = "${passwordHash}"; // SHA-256 hash`
   );
-
-  // 修复Response构造
+  
+  // Create a new response with the modified HTML
   return new Response(modifiedHtml, {
     status: response.status,
     statusText: response.statusText,
